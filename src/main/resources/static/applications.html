@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Connect | Applications</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="applications">
+<div class="page-shell">
+    <header class="dashboard-header">
+        <a class="brand" href="/jobs.html">Career Connect</a>
+        <nav class="dashboard-nav">
+            <a class="nav-link" href="/jobs.html">Jobs</a>
+            <a class="nav-link active" href="/applications.html">Applications</a>
+            <button id="logout-button" class="ghost-button" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <section class="dashboard-hero">
+        <div>
+            <p class="section-kicker" id="applications-role-kicker">Workspace</p>
+            <h1 id="applications-page-title">Applications</h1>
+            <p id="applications-page-subtitle" class="hero-copy">Manage your role-specific application workflow.</p>
+        </div>
+        <div class="account-chip">
+            <strong id="current-user-name">Welcome</strong>
+            <span id="current-user-meta"></span>
+        </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <main class="dashboard-grid">
+        <section class="card" id="applicant-application-panel">
+            <h2>Apply for a Job</h2>
+            <form id="application-form" class="form">
+                <select name="jobId" id="job-select" required></select>
+                <input name="phone" placeholder="Phone number" required>
+                <input name="resumeLink" placeholder="Resume or portfolio URL" required>
+                <textarea name="coverLetter" placeholder="Cover letter"></textarea>
+                <button type="submit">Submit Application</button>
+            </form>
+        </section>
+
+        <section class="card" id="employer-application-panel">
+            <h2>Candidate Pipeline</h2>
+            <p class="small-copy">Review incoming applications for your posted jobs and update their status from here.</p>
+        </section>
+
+        <section class="card applications-card-full">
+            <h2 id="applications-list-title">Applications</h2>
+            <div id="applications" class="application-list"></div>
+        </section>
+    </main>
+</div>
+
+<script src="/assets/app.js?v=7"></script>
+</body>
+</html>

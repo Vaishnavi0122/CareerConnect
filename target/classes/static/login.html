@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Connect | Login</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="login">
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" href="/login.html">Career Connect</a>
+        <nav class="public-nav">
+            <a href="/signup.html">Signup</a>
+            <a href="/forgot-password.html">Forgot Password</a>
+        </nav>
+    </header>
+
+    <section class="marketing-hero">
+        <div class="hero-copy-block">
+            <h1>Connect real candidates with real employers.</h1>
+            <p>Role-based access keeps employer job posting separate from applicant job seeking, reducing fake posts and keeping the workflow cleaner.</p>
+        </div>
+        <div class="hero-badge-stack">
+            <span>Applicant Login</span>
+            <span>Employer Login</span>
+            <span>Protected Sessions</span>
+        </div>
+    </section>
+
+    <main class="role-grid">
+        <section class="role-card">
+            <p class="role-label">For Applicants</p>
+            <h2>Find and apply for jobs</h2>
+            <p class="role-copy">Use your applicant account to browse active jobs and submit applications securely.</p>
+            <p id="applicant-login-message" class="status-message hidden"></p>
+            <form id="applicant-login-form" class="form">
+                <input name="email" type="email" placeholder="Applicant email" required>
+                <div class="password-field">
+                    <input name="password" type="password" placeholder="Password" required>
+                    <button class="eye-button" type="button" data-target="password">&#128065;</button>
+                </div>
+                <button type="submit">Login as Applicant</button>
+            </form>
+            <form id="applicant-google-form" class="form compact-form">
+                <input name="fullName" placeholder="Your name" required>
+                <input name="email" type="email" placeholder="Google email" required>
+                <button class="google-button" type="submit">Continue with Google</button>
+            </form>
+        </section>
+
+        <section class="role-card role-card-employer">
+            <p class="role-label">For Employers</p>
+            <h2>Post verified opportunities</h2>
+            <p class="role-copy">Employer access is separated so only employer accounts can create and manage job listings.</p>
+            <p id="employer-login-message" class="status-message hidden"></p>
+            <form id="employer-login-form" class="form">
+                <input name="email" type="email" placeholder="Employer email" required>
+                <div class="password-field">
+                    <input name="password" type="password" placeholder="Password" required>
+                    <button class="eye-button" type="button" data-target="password">&#128065;</button>
+                </div>
+                <button type="submit">Login as Employer</button>
+            </form>
+            <form id="employer-google-form" class="form compact-form">
+                <input name="fullName" placeholder="Recruiter name" required>
+                <input name="email" type="email" placeholder="Google work email" required>
+                <input name="companyName" placeholder="Company name" required>
+                <button class="google-button" type="submit">Continue with Google</button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="/assets/app.js?v=7"></script>
+</body>
+</html>

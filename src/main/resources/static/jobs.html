@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Connect | Jobs</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="jobs">
+<div class="page-shell">
+    <header class="dashboard-header">
+        <a class="brand" href="/jobs.html">Career Connect</a>
+        <nav class="dashboard-nav">
+            <a class="nav-link active" href="/jobs.html">Jobs</a>
+            <a class="nav-link" href="/applications.html">Applications</a>
+            <button id="logout-button" class="ghost-button" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <section class="dashboard-hero">
+        <div>
+            <p class="section-kicker" id="jobs-role-kicker">Workspace</p>
+            <h1 id="jobs-page-title">Jobs</h1>
+            <p id="jobs-page-subtitle" class="hero-copy">Manage your role-specific job workflow.</p>
+        </div>
+        <div class="account-chip">
+            <strong id="current-user-name">Welcome</strong>
+            <span id="current-user-meta"></span>
+        </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <main class="dashboard-grid">
+        <section class="card">
+            <div class="section-title">
+                <h2 id="jobs-list-title">Open Positions</h2>
+                <input id="job-search" type="search" placeholder="Search by role or company">
+            </div>
+            <div id="jobs" class="job-list"></div>
+        </section>
+
+        <section class="card" id="employer-job-panel">
+            <h2>Post a Job</h2>
+            <form id="job-form" class="form">
+                <input name="title" placeholder="Job title" required>
+                <input name="location" placeholder="Location" required>
+                <select name="jobType" required>
+                    <option value="FULL_TIME">Full Time</option>
+                    <option value="PART_TIME">Part Time</option>
+                    <option value="CONTRACT">Contract</option>
+                    <option value="INTERNSHIP">Internship</option>
+                    <option value="REMOTE">Remote</option>
+                </select>
+                <input name="salary" type="number" min="0" placeholder="Salary" required>
+                <input name="experienceLevel" placeholder="Experience level" required>
+                <textarea name="description" placeholder="Job description" required></textarea>
+                <label class="toggle">
+                    <input name="active" type="checkbox" checked>
+                    <span>Mark as active</span>
+                </label>
+                <button type="submit">Publish Job</button>
+            </form>
+        </section>
+
+        <section class="card hidden" id="applicant-job-panel">
+            <h2>Applicant Tips</h2>
+            <div class="info-stack">
+                <p>Browse only active job listings from verified employer accounts.</p>
+                <p>Use the applications page to submit your resume and track your own statuses.</p>
+                <a class="text-link" href="/applications.html">Go to Applications</a>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/assets/app.js?v=7"></script>
+</body>
+</html>

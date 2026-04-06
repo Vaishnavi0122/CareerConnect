@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Connect | Signup</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="signup">
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" href="/login.html">Career Connect</a>
+        <nav class="public-nav">
+            <a href="/login.html">Login</a>
+            <a href="/forgot-password.html">Forgot Password</a>
+        </nav>
+    </header>
+
+    <section class="marketing-hero">
+        <div class="hero-copy-block">
+            <h1>Create the right type of account from the start.</h1>
+            <p>Applicants and employers follow different signup paths so the platform can protect job posting and application actions by role.</p>
+        </div>
+        <div class="hero-badge-stack">
+            <span>Role-Based Signup</span>
+            <span>Employer Company Profile</span>
+            <span>Secure Passwords</span>
+        </div>
+    </section>
+
+    <main class="role-grid">
+        <section class="role-card">
+            <p class="role-label">Applicant Account</p>
+            <h2>Join as a job seeker</h2>
+            <p class="role-copy">Create an applicant account to browse openings and track your submitted applications.</p>
+            <p id="applicant-signup-message" class="status-message hidden"></p>
+            <form id="applicant-signup-form" class="form">
+                <input name="fullName" placeholder="Full name" required>
+                <input name="email" type="email" placeholder="Email address" required>
+                <div class="password-field">
+                    <input name="password" type="password" placeholder="Create password" required>
+                    <button class="eye-button" type="button" data-target="password">&#128065;</button>
+                </div>
+                <button type="submit">Create Applicant Account</button>
+            </form>
+        </section>
+
+        <section class="role-card role-card-employer">
+            <p class="role-label">Employer Account</p>
+            <h2>Join as a hiring organization</h2>
+            <p class="role-copy">Employer accounts require company information and are the only accounts allowed to publish jobs.</p>
+            <p id="employer-signup-message" class="status-message hidden"></p>
+            <form id="employer-signup-form" class="form">
+                <input name="fullName" placeholder="Recruiter or hiring manager name" required>
+                <input name="email" type="email" placeholder="Work email" required>
+                <input name="companyName" placeholder="Company name" required>
+                <div class="password-field">
+                    <input name="password" type="password" placeholder="Create password" required>
+                    <button class="eye-button" type="button" data-target="password">&#128065;</button>
+                </div>
+                <button type="submit">Create Employer Account</button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="/assets/app.js?v=7"></script>
+</body>
+</html>
