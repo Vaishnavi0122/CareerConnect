@@ -32,6 +32,8 @@ public class UserAccount {
     private UserRole role;
 
     private String companyName;
+    @Column(unique = true)
+    private String apiToken;
     private String resetToken;
     private LocalDateTime resetTokenExpiresAt;
 
@@ -89,6 +91,14 @@ public class UserAccount {
 
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
+    }
+
+    public String getApiToken() {
+        return apiToken;
+    }
+
+    public void setApiToken(String apiToken) {
+        this.apiToken = apiToken;
     }
 
     public String getResetToken() {

@@ -14,6 +14,6 @@ public record JobRequest(
         @NotBlank String description,
         @PositiveOrZero BigDecimal salary,
         @NotBlank String experienceLevel,
-        boolean active
+        Boolean active
 ) {
 }

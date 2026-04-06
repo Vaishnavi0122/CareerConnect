@@ -56,12 +56,15 @@ public class ApplicationService {
         return toResponse(applicationRepository.save(application));
     }
 
+    public ApplicationResponse getApplicationById(Long id, UserAccount user) {
+        JobApplication application = findApplicationEntity(id);
+        verifyApplicationAccess(application, user);
+        return toResponse(application);
+    }
+
     public ApplicationResponse updateStatus(Long id, com.jobportal.jobportal.dto.ApplicationStatusUpdateRequest request, UserAccount employer) {
-        JobApplication application = applicationRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Application not found"));
-        if (!application.getJob().getPostedBy().getId().equals(employer.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only update applications for your own jobs");
-        }
+        JobApplication application = findApplicationEntity(id);
+        verifyEmployerOwnership(application, employer);
         application.setStatus(request.status());
         application.setInterviewScheduledAt(request.interviewScheduledAt());
         application.setInterviewMode(blankToNull(request.interviewMode()));
@@ -82,6 +85,14 @@ public class ApplicationService {
             application.setOfferLetter("We are pleased to offer you this opportunity. Please review the terms and respond with your acceptance.");
         }
         return toResponse(applicationRepository.save(application));
+    }
+
+    public void deleteApplication(Long id, UserAccount applicant) {
+        JobApplication application = findApplicationEntity(id);
+        if (!application.getApplicant().getId().equals(applicant.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only delete your own applications");
+        }
+        applicationRepository.delete(application);
     }
 
     public long countAllApplications() {
@@ -127,6 +138,28 @@ public class ApplicationService {
                 application.getOfferLetter(),
                 application.getRejectionLetter()
         );
+    }
+
+    private JobApplication findApplicationEntity(Long id) {
+        return applicationRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Application not found"));
+    }
+
+    private void verifyApplicationAccess(JobApplication application, UserAccount user) {
+        if (user.getRole() == UserRole.EMPLOYER) {
+            verifyEmployerOwnership(application, user);
+            return;
+        }
+
+        if (!application.getApplicant().getId().equals(user.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only view your own applications");
+        }
+    }
+
+    private void verifyEmployerOwnership(JobApplication application, UserAccount employer) {
+        if (!application.getJob().getPostedBy().getId().equals(employer.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only update applications for your own jobs");
+        }
     }
 
     private String blankToNull(String value) {

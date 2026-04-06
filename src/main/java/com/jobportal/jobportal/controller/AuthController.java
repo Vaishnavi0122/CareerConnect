@@ -9,6 +9,7 @@ import com.jobportal.jobportal.dto.ResetPasswordRequest;
 import com.jobportal.jobportal.dto.SignupRequest;
 import com.jobportal.jobportal.service.AuthService;
 import com.jobportal.jobportal.service.SessionAuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -56,8 +57,13 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public AuthResponse currentUser(HttpSession session) {
-        return authService.currentUser(sessionAuthService.requireAuthenticatedUser(session));
+    public AuthResponse currentUser(HttpSession session, HttpServletRequest request) {
+        return authService.currentUser(sessionAuthService.requireAuthenticatedUser(session, request));
+    }
+
+    @PostMapping("/me")
+    public AuthResponse currentUserPost(HttpSession session, HttpServletRequest request) {
+        return authService.currentUser(sessionAuthService.requireAuthenticatedUser(session, request));
     }
 
     @PostMapping("/logout")

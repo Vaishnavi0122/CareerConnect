@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Random;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -51,6 +52,7 @@ public class AuthService {
         user.setAuthProvider(AuthProvider.LOCAL);
         user.setRole(request.role());
         user.setCompanyName(request.role() == UserRole.EMPLOYER ? request.companyName().trim() : null);
+        user.setApiToken(generateApiToken());
 
         UserAccount savedUser = userRepository.save(user);
         sessionAuthService.signIn(session, savedUser);
@@ -73,8 +75,9 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect password");
         }
 
+        ensureApiToken(user);
         sessionAuthService.signIn(session, user);
-        return toResponse(user, "Login successful");
+        return toResponse(userRepository.save(user), "Login successful");
     }
 
     public AuthResponse continueWithGoogle(GoogleAuthRequest request, HttpSession session) {
@@ -98,6 +101,7 @@ public class AuthService {
         user.setFullName(request.fullName().trim());
         user.setEmail(email);
         user.setAuthProvider(AuthProvider.GOOGLE);
+        ensureApiToken(user);
         if (request.role() == UserRole.EMPLOYER) {
             user.setCompanyName(request.companyName().trim());
         }
@@ -142,6 +146,7 @@ public class AuthService {
         user.setAuthProvider(AuthProvider.LOCAL);
         user.setResetToken(null);
         user.setResetTokenExpiresAt(null);
+        ensureApiToken(user);
 
         return toResponse(userRepository.save(user), "Password reset successful");
     }
@@ -154,6 +159,7 @@ public class AuthService {
                 user.getRole(),
                 user.getCompanyName(),
                 user.getAuthProvider(),
+                user.getApiToken(),
                 message
         );
     }
@@ -166,6 +172,16 @@ public class AuthService {
 
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private void ensureApiToken(UserAccount user) {
+        if (user.getApiToken() == null || user.getApiToken().isBlank()) {
+            user.setApiToken(generateApiToken());
+        }
+    }
+
+    private String generateApiToken() {
+        return UUID.randomUUID().toString();
     }
 
     private String generateResetToken() {

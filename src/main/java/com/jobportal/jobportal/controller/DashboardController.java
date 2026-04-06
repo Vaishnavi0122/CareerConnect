@@ -3,6 +3,7 @@ package com.jobportal.jobportal.controller;
 import com.jobportal.jobportal.dto.DashboardSummary;
 import com.jobportal.jobportal.service.DashboardService;
 import com.jobportal.jobportal.service.SessionAuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +22,7 @@ public class DashboardController {
     }
 
     @GetMapping("/summary")
-    public DashboardSummary getSummary(HttpSession session) {
-        return dashboardService.getSummary(sessionAuthService.requireAuthenticatedUser(session));
+    public DashboardSummary getSummary(HttpSession session, HttpServletRequest request) {
+        return dashboardService.getSummary(sessionAuthService.requireAuthenticatedUser(session, request));
     }
 }

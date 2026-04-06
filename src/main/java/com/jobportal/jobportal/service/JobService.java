@@ -47,6 +47,16 @@ public class JobService {
                 .toList();
     }
 
+    public JobResponse getJobById(Long id, UserAccount user) {
+        Job job = findJobEntity(id);
+        if (user.getRole() == UserRole.EMPLOYER) {
+            verifyOwnership(job, user);
+        } else if (!job.isActive()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found");
+        }
+        return toResponse(job);
+    }
+
     public JobResponse createJob(JobRequest request, UserAccount employer) {
         Job job = new Job();
         job.setTitle(request.title());
@@ -56,7 +66,7 @@ public class JobService {
         job.setDescription(request.description());
         job.setSalary(request.salary());
         job.setExperienceLevel(request.experienceLevel());
-        job.setActive(request.active());
+        job.setActive(resolveActiveFlag(request));
         job.setPostedDate(LocalDate.now());
         job.setPostedBy(employer);
         return toResponse(jobRepository.save(job));
@@ -77,7 +87,7 @@ public class JobService {
         job.setDescription(request.description());
         job.setSalary(request.salary());
         job.setExperienceLevel(request.experienceLevel());
-        job.setActive(request.active());
+        job.setActive(resolveActiveFlag(request));
         return toResponse(jobRepository.save(job));
     }
 
@@ -99,6 +109,10 @@ public class JobService {
         if (!job.getPostedBy().getId().equals(employer.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only manage your own job posts");
         }
+    }
+
+    private boolean resolveActiveFlag(JobRequest request) {
+        return request.active() == null || request.active();
     }
 
     private JobResponse toResponse(Job job) {

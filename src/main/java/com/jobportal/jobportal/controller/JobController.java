@@ -2,8 +2,10 @@ package com.jobportal.jobportal.controller;
 
 import com.jobportal.jobportal.dto.JobRequest;
 import com.jobportal.jobportal.dto.JobResponse;
+import com.jobportal.jobportal.model.UserRole;
 import com.jobportal.jobportal.service.JobService;
 import com.jobportal.jobportal.service.SessionAuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,28 +33,33 @@ public class JobController {
     }
 
     @GetMapping
-    public List<JobResponse> getJobs(@RequestParam(required = false) String search, HttpSession session) {
-        return jobService.getAllJobs(search, sessionAuthService.requireAuthenticatedUser(session));
+    public List<JobResponse> getJobs(@RequestParam(required = false) String search, HttpSession session, HttpServletRequest request) {
+        return jobService.getAllJobs(search, sessionAuthService.requireAuthenticatedUser(session, request));
     }
 
     @GetMapping("/active")
-    public List<JobResponse> getActiveJobs(HttpSession session) {
-        sessionAuthService.requireAuthenticatedUser(session);
+    public List<JobResponse> getActiveJobs(HttpSession session, HttpServletRequest request) {
+        sessionAuthService.requireAuthenticatedUser(session, request);
         return jobService.getActiveJobs();
     }
 
+    @GetMapping("/{id}")
+    public JobResponse getJobById(@PathVariable Long id, HttpSession session, HttpServletRequest request) {
+        return jobService.getJobById(id, sessionAuthService.requireAuthenticatedUser(session, request));
+    }
+
     @PostMapping
-    public JobResponse createJob(@Valid @RequestBody JobRequest request, HttpSession session) {
-        return jobService.createJob(request, sessionAuthService.requireRole(session, com.jobportal.jobportal.model.UserRole.EMPLOYER));
+    public JobResponse createJob(@Valid @RequestBody JobRequest request, HttpSession session, HttpServletRequest servletRequest) {
+        return jobService.createJob(request, sessionAuthService.requireRole(session, servletRequest, UserRole.EMPLOYER));
     }
 
     @PutMapping("/{id}")
-    public JobResponse updateJob(@PathVariable Long id, @Valid @RequestBody JobRequest request, HttpSession session) {
-        return jobService.updateJob(id, request, sessionAuthService.requireRole(session, com.jobportal.jobportal.model.UserRole.EMPLOYER));
+    public JobResponse updateJob(@PathVariable Long id, @Valid @RequestBody JobRequest request, HttpSession session, HttpServletRequest servletRequest) {
+        return jobService.updateJob(id, request, sessionAuthService.requireRole(session, servletRequest, UserRole.EMPLOYER));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteJob(@PathVariable Long id, HttpSession session) {
-        jobService.deleteJob(id, sessionAuthService.requireRole(session, com.jobportal.jobportal.model.UserRole.EMPLOYER));
+    public void deleteJob(@PathVariable Long id, HttpSession session, HttpServletRequest request) {
+        jobService.deleteJob(id, sessionAuthService.requireRole(session, request, UserRole.EMPLOYER));
     }
 }

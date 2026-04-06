@@ -10,6 +10,7 @@ public record AuthResponse(
         UserRole role,
         String companyName,
         AuthProvider provider,
+        String apiToken,
         String message
 ) {
 }
